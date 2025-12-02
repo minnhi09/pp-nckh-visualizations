@@ -32,7 +32,6 @@ df.columns = [
 
 print("=" * 80)
 print("PHÂN TÍCH DỮ LIỆU KHẢO SÁT QUẢN LÝ FILE NHÓM")
-print("SURVEY DATA ANALYSIS: GROUP FILE MANAGEMENT")
 print("=" * 80)
 print(f"\nTổng số phản hồi: {len(df)} sinh viên")
 print(f"Thời gian khảo sát: {df['timestamp'].min()} - {df['timestamp'].max()}")
@@ -46,7 +45,7 @@ colors = ['#673AB7', '#9C27B0', '#E91E63', '#3F51B5', '#2196F3']
 
 plt.pie(tool_counts.values, labels=tool_counts.index, autopct='%1.0f%%',
         colors=colors, startangle=90, textprops={'fontsize': 12})
-plt.title('Hình 2.1: Công cụ chia sẻ file hiện tại\nCurrent File Sharing Tools', 
+plt.title('Hình 2.1: Công cụ chia sẻ file hiện tại', 
           fontsize=14, fontweight='bold', pad=20)
 plt.tight_layout()
 plt.savefig('visualizations/fig_2_1_tool_distribution.png', dpi=300, bbox_inches='tight')
@@ -79,7 +78,7 @@ for bar in bars:
 
 plt.xlabel('Mức độ hài lòng (1=Rất không hài lòng, 5=Rất hài lòng)', fontsize=11)
 plt.ylabel('Số lượng sinh viên', fontsize=11)
-plt.title('Hình 2.2: Mức độ hài lòng với công cụ hiện tại\nSatisfaction Level with Current Tools', 
+plt.title('Hình 2.2: Mức độ hài lòng với công cụ hiện tại', 
           fontsize=14, fontweight='bold')
 plt.xticks([1, 2, 3, 4, 5])
 plt.grid(axis='y', alpha=0.3, linestyle='--')
@@ -116,7 +115,7 @@ ax1.bar(range(len(search_time_counts)), search_time_counts.values,
 ax1.set_xticks(range(len(search_time_counts)))
 ax1.set_xticklabels(search_time_counts.index, rotation=45, ha='right')
 ax1.set_ylabel('Số lượng sinh viên', fontsize=11)
-ax1.set_title('Thời gian tìm lại file cũ\nTime to Find Old Files', fontsize=12, fontweight='bold')
+ax1.set_title('Thời gian tìm lại file cũ', fontsize=12, fontweight='bold')
 ax1.grid(axis='y', alpha=0.3, linestyle='--')
 
 # Thêm giá trị
@@ -137,7 +136,7 @@ ax2.bar(range(len(lost_freq_counts)), lost_freq_counts.values,
 ax2.set_xticks(range(len(lost_freq_counts)))
 ax2.set_xticklabels(lost_freq_counts.index, rotation=45, ha='right')
 ax2.set_ylabel('Số lượng sinh viên', fontsize=11)
-ax2.set_title('Tần suất gặp tình huống mất file\nFrequency of Lost Files', fontsize=12, fontweight='bold')
+ax2.set_title('Tần suất gặp tình huống mất file', fontsize=12, fontweight='bold')
 ax2.grid(axis='y', alpha=0.3, linestyle='--')
 
 # Thêm giá trị
@@ -161,7 +160,7 @@ org_counts = df['organization_method'].value_counts()
 plt.barh(range(len(org_counts)), org_counts.values, color='#4CAF50', alpha=0.7, edgecolor='black')
 plt.yticks(range(len(org_counts)), org_counts.index)
 plt.xlabel('Số lượng sinh viên', fontsize=11)
-plt.title('Hình 2.4: Phương pháp tổ chức file trong nhóm\nFile Organization Methods', 
+plt.title('Hình 2.4: Phương pháp tổ chức file trong nhóm', 
           fontsize=14, fontweight='bold')
 plt.grid(axis='x', alpha=0.3, linestyle='--')
 
@@ -178,7 +177,6 @@ print("✓ Đã tạo Hình 2.4: Phương pháp tổ chức file")
 # ============================================================================
 print("\n" + "=" * 80)
 print("BẢNG 2.1: XẾP HẠNG CÁC TÍNH NĂNG MONG MUỐN")
-print("TABLE 2.1: FEATURE PRIORITY RANKING")
 print("=" * 80)
 
 # Tính % sinh viên chọn mỗi tính năng vào top 3
@@ -213,7 +211,7 @@ bars = plt.barh(range(len(features_list)), scores_list,
 
 plt.yticks(range(len(features_list)), features_list)
 plt.xlabel('Tỷ lệ sinh viên quan tâm (%)', fontsize=11)
-plt.title('Bảng 2.1: Xếp hạng tính năng mong muốn (Top 3)\nTable 2.1: Feature Priority Ranking', 
+plt.title('Bảng 2.1: Xếp hạng tính năng mong muốn (Top 3)', 
           fontsize=14, fontweight='bold')
 plt.grid(axis='x', alpha=0.3, linestyle='--')
 
@@ -255,7 +253,7 @@ sns.heatmap(rank_matrix, annot=True, fmt='.0f', cmap='YlOrRd',
             yticklabels=rank_labels, cbar_kws={'label': 'Số lượng sinh viên'},
             linewidths=0.5, linecolor='gray')
 
-plt.title('Hình 2.5: Phân bố xếp hạng các khó khăn trong quản lý file\nRanking Distribution of File Management Challenges', 
+plt.title('Hình 2.5: Phân bố xếp hạng các khó khăn trong quản lý file', 
           fontsize=14, fontweight='bold', pad=20)
 plt.xlabel('Mức xếp hạng', fontsize=11)
 plt.ylabel('Vấn đề', fontsize=11)
@@ -288,7 +286,7 @@ bp = plt.boxplot(satisfaction_by_tool, labels=tools, patch_artist=True,
 
 plt.ylabel('Mức độ hài lòng', fontsize=11)
 plt.xlabel('Công cụ', fontsize=11)
-plt.title('Hình 2.6: Mức độ hài lòng theo công cụ sử dụng\nSatisfaction by Tool', 
+plt.title('Hình 2.6: Mức độ hài lòng theo công cụ sử dụng', 
           fontsize=14, fontweight='bold')
 plt.grid(axis='y', alpha=0.3, linestyle='--')
 plt.tight_layout()
@@ -310,7 +308,7 @@ bars = plt.bar(range(len(resend_counts)), resend_counts.values,
 plt.xticks(range(len(resend_counts)), resend_counts.index)
 plt.ylabel('Số lượng sinh viên', fontsize=11)
 plt.xlabel('Số lần phải nhờ gửi lại file (3 tháng)', fontsize=11)
-plt.title('Hình 2.7: Tần suất phải nhờ người khác gửi lại file\nFrequency of Requesting File Resend', 
+plt.title('Hình 2.7: Tần suất phải nhờ người khác gửi lại file', 
           fontsize=14, fontweight='bold')
 plt.grid(axis='y', alpha=0.3, linestyle='--')
 
@@ -327,7 +325,6 @@ print("✓ Đã tạo Hình 2.7: Tần suất nhờ gửi lại file")
 # ============================================================================
 print("\n" + "=" * 80)
 print("PHÂN TÍCH TƯƠNG QUAN")
-print("CORRELATION ANALYSIS")
 print("=" * 80)
 
 # Chuyển đổi dữ liệu categorical thành số
@@ -352,7 +349,6 @@ if p_value < 0.01:
 # ============================================================================
 print("\n" + "=" * 80)
 print("TỔNG KẾT PHÂN TÍCH")
-print("SUMMARY")
 print("=" * 80)
 
 print("\n🔑 Những phát hiện chính:")

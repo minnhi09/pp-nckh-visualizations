@@ -59,7 +59,7 @@ bars = ax1.bar(x_pos, tool_satisfaction['mean'],
 ax1.set_xticks(x_pos)
 ax1.set_xticklabels(tools, rotation=0)
 ax1.set_ylabel('Mức độ hài lòng trung bình')
-ax1.set_title('Mức độ hài lòng theo công cụ\n(với độ lệch chuẩn)', fontweight='bold')
+ax1.set_title('Mức độ hài lòng theo công cụ (với độ lệch chuẩn)', fontweight='bold')
 ax1.axhline(y=3, color='red', linestyle='--', alpha=0.5, label='Trung lập (3.0)')
 ax1.set_ylim(0, 5.5)
 ax1.legend()
@@ -150,7 +150,7 @@ sns.heatmap(corr_matrix, mask=mask, annot=True, fmt='.2f',
             cmap='RdYlGn_r', center=0, vmin=-1, vmax=1,
             square=True, linewidths=1, cbar_kws={"shrink": 0.8})
 
-plt.title('Ma trận tương quan (Correlation Matrix)\nSpearman Correlation between Variables', 
+plt.title('Ma trận tương quan giữa các biến', 
           fontsize=14, fontweight='bold', pad=20)
 
 # Tạo nhãn dễ đọc hơn
@@ -205,7 +205,7 @@ wedges, texts, autotexts = ax1.pie(segment_counts.values, labels=segment_counts.
                                      autopct='%1.1f%%', colors=colors_seg, startangle=90,
                                      textprops={'fontsize': 12, 'fontweight': 'bold'})
 
-ax1.set_title('Phân nhóm người dùng theo mức độ vấn đề\nUser Segmentation by Problem Severity', 
+ax1.set_title('Phân nhóm người dùng theo mức độ vấn đề', 
               fontsize=13, fontweight='bold')
 
 # 3b. Feature demands by segment
@@ -262,7 +262,7 @@ ax1.plot(hourly_counts.index, hourly_counts.values, marker='o', linewidth=2, mar
 ax1.fill_between(hourly_counts.index, hourly_counts.values, alpha=0.3, color='#673AB7')
 ax1.set_xlabel('Giờ trong ngày')
 ax1.set_ylabel('Số lượng phản hồi')
-ax1.set_title('Phân bố số phản hồi theo giờ\nResponse Distribution by Hour', 
+ax1.set_title('Phân bố số phản hồi theo giờ', 
               fontsize=13, fontweight='bold')
 ax1.grid(True, alpha=0.3)
 ax1.set_xticks(range(8, 20))
@@ -356,7 +356,7 @@ ax_tool.grid(axis='x', alpha=0.3)
 for i, v in enumerate(tool_counts.values):
     ax_tool.text(v, i, f' {v} ({v/len(df)*100:.0f}%)', va='center', fontweight='bold')
 
-plt.suptitle('📊 DASHBOARD TỔNG HỢP - KHẢO SÁT QUẢN LÝ FILE NHÓM', 
+plt.suptitle('Dashboard Tổng hợp - Khảo sát Quản lý File Nhóm', 
              fontsize=18, fontweight='bold', y=0.98)
 
 plt.savefig('advanced_viz/summary_dashboard.png', dpi=300, bbox_inches='tight')
